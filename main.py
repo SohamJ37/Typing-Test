@@ -42,7 +42,5 @@ stop_button = Button(input_text,
                 command=text_manager.end_run)
 stop_button.place(x=914, y=170)
 
-# input_text.insert("1.0", "Press Enter to start and to stop")
-
 
 window.mainloop()

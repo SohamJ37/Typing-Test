@@ -69,7 +69,6 @@ class TextManager:
         self.time_elapsed = self.end_time - self.start_time
 
         user_input = self.input_text.get("1.0", tk.END)
-        print(user_input)
 
         self.check_correct_words(user_input)
         self.input_text.bind("<Return>", self.reset)
@@ -85,7 +84,12 @@ class TextManager:
             if correct_word_list[index] == user_word_list[index]:
                 correct_word_count += 1
 
-        output_string = f"Words Per Minute: {int((correct_word_count * 60) / self.time_elapsed)}\nCorrect Words: {correct_word_count}\nAccuracy: {round(correct_word_count / len(user_word_list) * 100, 2)}"
+        if user_word_list:
+            output_string = (f"Words Per Minute: {int((correct_word_count * 60) / self.time_elapsed)}\nCorrect Words:"
+                             f" {correct_word_count}\nAccuracy:"
+                             f" {round(correct_word_count / len(user_word_list) * 100, 2)}")
+        else:
+            output_string = "Try Again"
 
         self.result_id = self.canvas.create_text(600, 450,
                                                  text=output_string,
